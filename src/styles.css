@@ -1,0 +1,191 @@
+:root {
+  --night: #160a0c;
+  --wine: #35101a;
+  --bone: #f3ece1;
+  --blush: #d9aea4;
+  --ink: #231416;
+  --display: 'Bodoni Moda', Didot, 'Bodoni MT', serif;
+  --text: 'EB Garamond', Garamond, Georgia, serif;
+  --script: 'Pinyon Script', 'Snell Roundhand', serif;
+  --ease: cubic-bezier(.22, .8, .2, 1);
+  --gutter: clamp(24px, 6vw, 96px);
+}
+* { box-sizing: border-box; min-width: 0 }
+html { -webkit-text-size-adjust: 100%; background: var(--night) }
+html.sealed, html.sealed body { overflow: hidden; height: 100% }
+body { margin: 0; background: var(--night); color: var(--bone); font: 400 20px/1.5 var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent }
+h1, h2, p, figure { margin: 0; font-weight: 400 }
+h2 { font: 400 clamp(38px, 10.4vw, 84px)/1.06 var(--display); letter-spacing: -.015em; text-wrap: balance }
+img, video { display: block; width: 100% }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation }
+:focus-visible { outline: 2px solid var(--blush); outline-offset: 4px }
+
+/* ---------- Soft lights ---------- */
+.lights { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+.lights i { position: absolute; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; opacity: var(--o); background: radial-gradient(circle, #ffc98a 0, #f0a25e99 52%, #e08a4a55 64%, transparent 70%); animation: breathe 9s ease-in-out infinite alternate }
+
+/* ---------- Envelope ---------- */
+.desk { position: fixed; inset: 0; z-index: 10; display: grid; place-content: center; justify-items: center; background: radial-gradient(90% 70% at 50% 42%, #5a1c28, var(--wine) 45%, var(--night)); perspective: 1600px; overflow: hidden; transition: opacity 1.3s ease .2s }
+.envelope { --w: min(86vw, 560px, 92vh); position: relative; width: var(--w); aspect-ratio: 1.48; transform-style: preserve-3d; transition: transform 1.3s var(--ease); animation: arrive 1.5s var(--ease) both }
+.side { position: absolute; inset: 0; transition: visibility 0s .36s }
+.address { background: url(/media/paper.jpg) center/440px; border-radius: 3px; box-shadow: 0 30px 60px -12px #000b, 0 6px 14px #0006 }
+.reverse { transform: rotateY(180deg); visibility: hidden; filter: drop-shadow(0 26px 30px #0009) }
+.desk:not(.is-front) .envelope { transform: rotateY(180deg) }
+.desk:not(.is-front) .address { visibility: hidden }
+.desk:not(.is-front) .reverse { visibility: visible }
+
+.name { position: absolute; left: 0; right: 0; top: 47%; text-align: center; font: calc(var(--w) * .152)/1 var(--script); color: #3a1218 }
+.stamp { position: absolute; right: 5%; top: 7.5%; width: 15%; aspect-ratio: .8; padding: 1.1%; background: #fbf7f0; filter: drop-shadow(0 1px 2px #0005);
+  --d: calc(var(--w) * .0125);
+  -webkit-mask: radial-gradient(circle, #0000 33%, #000 36%) calc(var(--d) / -2) calc(var(--d) / -2) / var(--d) var(--d), linear-gradient(#000 0 0) center / calc(100% - var(--d)) calc(100% - var(--d)) no-repeat;
+  mask: radial-gradient(circle, #0000 33%, #000 36%) calc(var(--d) / -2) calc(var(--d) / -2) / var(--d) var(--d), linear-gradient(#000 0 0) center / calc(100% - var(--d)) calc(100% - var(--d)) no-repeat }
+.stamp img { height: 100%; object-fit: cover; object-position: 60% 42%; filter: grayscale(1) sepia(.25) }
+.postmark { position: absolute; right: 13%; top: 8%; width: 29%; fill: none; stroke: #2b1a1ccc; stroke-width: 1.1; mix-blend-mode: multiply; rotate: -7deg }
+.postmark text { fill: #2b1a1ccc; stroke: none; font: 8.5px var(--text); text-anchor: middle; letter-spacing: .06em }
+
+.inside, .flap-in i { background: url(/media/satin.jpg) center/cover }
+.inside { position: absolute; inset: 0; border-radius: 3px; box-shadow: inset 0 20px 40px #2a0a0fb0 }
+.pocket, .pocket i, .flap, .flap i, .flap-in, .flap-in i { position: absolute; inset: 0 }
+.pocket i, .flap i { background: url(/media/paper.jpg) center/440px }
+.pocket { filter: drop-shadow(0 -1px 2px #0004) }
+.pocket .left { clip-path: polygon(0 0, 53% 54%, 0 100%); filter: brightness(.93) }
+.pocket .right { clip-path: polygon(100% 0, 47% 54%, 100% 100%); filter: brightness(.9) }
+.pocket .base { clip-path: polygon(0 100%, 46.5% 50%, 48.500% 48.2%, 50% 47.7%, 51.500% 48.2%, 53.5% 50%, 100% 100%); filter: brightness(.985) }
+.pocket::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0000 55%, #4a20141f) }
+.flap { height: 63%; bottom: auto; transform-origin: top; filter: drop-shadow(0 4px 5px #2b0f0f66) }
+.flap i { clip-path: polygon(0 0, 100% 0, 54% 92%, 52% 96.500%, 50% 98%, 48% 96.500%, 46% 92%) }
+.flap-in { height: 63%; top: auto; bottom: 100%; transform-origin: bottom; transform: perspective(1200px) rotateX(90deg); visibility: hidden; transition: transform .6s ease-out 1.05s, visibility 0s 1.05s }
+.flap-in i { clip-path: polygon(0 100%, 100% 100%, 54% 8%, 52% 3.500%, 50% 2%, 48% 3.500%, 46% 8%) }
+.card { position: absolute; left: 4%; right: 4%; top: 5%; height: 90%; padding: 2.4%; background: url(/media/paper.jpg) center/440px; box-shadow: 0 2px 10px #0006; transition: transform 1.5s var(--ease) 1.5s }
+.card img { height: 100%; object-fit: cover; object-position: 50% 58% }
+.seal { position: absolute; left: 50%; top: 59%; width: 23%; aspect-ratio: 1; translate: -50% -50%; filter: brightness(.86) drop-shadow(0 4px 5px #2009); transition: opacity .35s .6s }
+.seal img { position: absolute; inset: 0; transition: transform .6s var(--ease) }
+.seal img:first-child { clip-path: polygon(0 0, 100% 0, 100% 44%, 82% 50%, 66% 45%, 50% 53%, 31% 47%, 14% 55%, 0 50%) }
+.seal img:last-child { clip-path: polygon(0 50%, 14% 55%, 31% 47%, 50% 53%, 66% 45%, 82% 50%, 100% 44%, 100% 100%, 0 100%) }
+
+:is(.is-open, .is-leaving) .seal { opacity: 0 }
+:is(.is-open, .is-leaving) .seal img:first-child { transform: translate(-2%, -6%) rotate(-4deg) }
+:is(.is-open, .is-leaving) .seal img:last-child { transform: translate(3%, 7%) rotate(5deg) }
+:is(.is-open, .is-leaving) .flap { transform: perspective(1200px) rotateX(90deg); visibility: hidden; transition: transform .5s ease-in .55s, visibility 0s 1.05s }
+:is(.is-open, .is-leaving) .flap-in { transform: none; visibility: visible }
+:is(.is-open, .is-leaving) .card { transform: translateY(-58%) }
+.desk.is-open .envelope { transform: rotateY(180deg) translateY(32%); transition-duration: 1.6s }
+.desk.is-leaving { opacity: 0; pointer-events: none }
+.desk.is-leaving .envelope { transform: rotateY(180deg) translateY(70%) scale(2.4); transition: transform 1.6s cubic-bezier(.5, 0, .3, 1) }
+
+.cue { margin-top: clamp(40px, 8vh, 76px); text-align: center; transition: opacity .4s }
+.cue em { display: block; font: italic 400 clamp(34px, 9vw, 54px)/1.1 var(--display); animation: rise 1s var(--ease) both }
+.cue span { display: inline-block; margin-top: 14px; font-size: 19px; color: var(--blush); border-bottom: 1px solid #d9aea466 }
+:is(.is-open, .is-leaving) .cue { opacity: 0 }
+.hit { position: absolute; inset: 0 }
+.hit:focus-visible { outline-offset: -8px }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; overflow: hidden }
+.hero img { height: 100%; object-fit: cover; object-position: 56% 50%; transform: scale(1.12); transition: transform 3.2s var(--ease) }
+.hero.in img { transform: none }
+.hero::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(#160a0c00, #160a0cd9 75%, var(--night)) }
+.hero h1 { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: 7vh; font: 400 clamp(28px, 7.4vw, 52px)/1.1 var(--display) }
+.hero h1 span { display: block; font: clamp(68px, 21vw, 180px)/.95 var(--script); margin: .06em 0 0 -.05em }
+
+/* ---------- Song ---------- */
+.track { padding: 30px var(--gutter) 64px }
+.track p { font: italic 400 clamp(24px, 6.4vw, 34px)/1.2 var(--display); text-align: center }
+.track div { max-width: 460px; aspect-ratio: 16 / 9; margin: 24px auto 0; border-radius: 10px; overflow: hidden; background: #000 }
+.track iframe { display: block; border: 0; width: 100%; height: 100% }
+
+/* ---------- Letter ---------- */
+.letter { background: linear-gradient(#f3ece1b0 0 0), url(/media/paper.jpg) center top/860px; color: var(--ink); padding: clamp(110px, 26vw, 200px) var(--gutter) }
+.letter > div { max-width: 640px; margin: auto; font-size: clamp(24px, 6.2vw, 31px); line-height: 1.46 }
+.letter p + p { margin-top: 1.1em }
+.letter .hail { font: italic 400 clamp(40px, 11vw, 66px)/1.1 var(--display); color: #7a1621 }
+
+/* ---------- The laugh ---------- */
+.laugh { height: 560vh }
+.screen { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden }
+.screen img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 30%; will-change: opacity }
+.screen::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(#160a0c00, #160a0ce0) }
+.screen p { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: 8vh; font: italic 400 clamp(32px, 8.6vw, 60px)/1.1 var(--display); text-wrap: balance; animation: rise 1s var(--ease) both }
+
+/* ---------- Calls ---------- */
+.calls { padding: clamp(110px, 24vw, 190px) var(--gutter); max-width: 1240px; margin: auto; display: grid; gap: clamp(64px, 14vw, 90px) }
+.calls h2 { max-width: 13em }
+.calls figure { width: min(78%, 380px) }
+.calls figure + figure { justify-self: end }
+.calls img { border-radius: 26px }
+.calls figcaption { margin-top: 20px; font-size: 21px; line-height: 1.4; color: #e6d8cc }
+.calls b { display: block; font: 400 clamp(56px, 16vw, 96px)/1 var(--display); color: var(--blush); letter-spacing: -.03em; margin-bottom: 8px }
+
+/* ---------- Tree ---------- */
+.tree { position: relative; overflow: hidden; padding: clamp(100px, 22vw, 170px) 14px clamp(110px, 22vw, 170px); text-align: center; background: linear-gradient(var(--night), var(--wine) 40%, #240b12 80%, var(--night)) }
+.tree header, .boughs { position: relative }
+.tree header p, .dance header p { margin-top: 18px; font-size: 21px; color: #e6d8cc }
+.boughs { max-width: 660px; margin: clamp(48px, 11vw, 76px) auto 0; display: grid; gap: clamp(20px, 5vw, 38px) }
+.bough { position: relative; display: flex; justify-content: center; gap: 2% }
+.bough button { width: 14.6%; aspect-ratio: .78; padding: clamp(2px, .55vw, 4px); background: var(--bone); box-shadow: 0 8px 18px #0009; transition: transform .5s var(--ease) }
+.bough button:nth-child(odd) { transform: rotate(-1.6deg) }
+.bough button:nth-child(even) { transform: translateY(5%) rotate(1.3deg) }
+@media (hover: hover) { .bough button:hover { transform: translateY(-5%) scale(1.12); z-index: 2 } }
+.bough img { height: 100%; object-fit: cover }
+.strand { position: absolute; z-index: 1; left: 50%; bottom: -24%; width: calc(var(--n) * 16.6% + 5%); translate: -50% 0; overflow: visible; pointer-events: none }
+.strand path { fill: none; stroke: #c9986a66; stroke-width: .5 }
+.strand circle { fill: #ffdfae; filter: drop-shadow(0 0 3px #ffb45e); animation: twinkle 4.6s ease-in-out infinite alternate }
+
+dialog { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: var(--night); color: var(--bone); overflow: hidden }
+dialog[open] { display: flex; flex-direction: column; animation: fade .5s both }
+.reel { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain }
+.reel::-webkit-scrollbar { display: none }
+.reel figure { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; display: flex; flex-direction: column; min-height: 0 }
+.reel img { flex: 1; min-height: 0; object-fit: contain }
+.reel figcaption { padding: 22px 28px 6px; min-height: 4.6em; text-align: center; font: italic 400 clamp(23px, 6vw, 32px)/1.25 var(--display); text-wrap: balance }
+dialog nav { display: flex; justify-content: space-between; max-width: 460px; width: 100%; margin: auto; padding: 0 20px 12px; color: var(--blush); flex: none }
+dialog nav button { min-height: 48px; padding: 0 8px }
+
+/* ---------- Dance ---------- */
+.dance { padding: clamp(60px, 10vw, 120px) 0 0; max-width: 1240px; margin: auto; display: grid; gap: 44px }
+.dance header { padding: 0 var(--gutter) }
+.film { position: relative }
+.film button { position: absolute; inset: 0; width: 100%; display: grid; place-items: center }
+.film svg { width: 92px; fill: none; stroke: #fff; stroke-width: 1.2; background: #160a0c59; border-radius: 50%; transition: opacity .4s }
+.film path { fill: #fff; stroke: none }
+.film.on svg { opacity: 0 }
+
+/* ---------- Goodbye ---------- */
+.bye { position: relative; height: 100vh; height: 100svh; margin-top: clamp(90px, 18vw, 160px); overflow: hidden }
+.bye video { height: 66%; object-fit: cover; object-position: 63% 50% }
+.bye::after { content: ''; position: absolute; inset: 34% 0 0; background: linear-gradient(#160a0c00, var(--night) 49%) }
+.bye div { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: 5vh }
+.sign { font: clamp(48px, 13vw, 84px)/1.1 var(--script); margin-top: 18px; color: var(--blush) }
+.credit { margin-top: 24px; font-size: 17px; color: #d8c8bd }
+.credit a { color: inherit; text-underline-offset: 4px }
+
+/* ---------- Sound ---------- */
+.sound { position: fixed; z-index: 5; top: max(10px, env(safe-area-inset-top)); right: 10px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; gap: 3px; border-radius: 50%; background: #160a0c80 }
+.sound i { width: 2px; height: 16px; background: var(--bone); transform: scaleY(.18); transition: transform .4s }
+.sound.on i { animation: level 1.5s ease-in-out infinite alternate }
+.sound.on i:nth-child(2) { animation-delay: -.9s } .sound.on i:nth-child(3) { animation-delay: -.4s } .sound.on i:nth-child(4) { animation-delay: -1.2s }
+
+@media (min-width: 860px) {
+  .hero img { width: 52%; margin-left: auto }
+  .hero::after { inset: 0 auto 0 48%; width: 16%; background: linear-gradient(90deg, var(--night), #160a0c00) }
+  .hero h1 { bottom: 50%; transform: translateY(50%); right: 40% }
+  .hero h1 span { font-size: clamp(110px, 12.6vw, 210px) }
+  .screen img { left: 48%; width: 52%; transform-origin: 0 50% }
+  .screen::after { inset: 0 auto 0 48%; width: 12%; background: linear-gradient(90deg, var(--night), #160a0c00) }
+  .screen p { right: 56%; bottom: 44% }
+  .bye video { height: 100% }
+  .bye::after { inset: 35% 0 0; background: linear-gradient(#160a0c00, #160a0ce6 70%, var(--night)) }
+  .calls { grid-template-columns: 1fr 1fr; justify-items: center }
+  .calls h2 { grid-column: 1 / -1; justify-self: start }
+  .calls figure { width: min(100%, 380px) }
+  .calls figure + figure { justify-self: center; margin-top: 120px }
+  .dance { grid-template-columns: 1fr 420px; align-items: center; padding-inline: var(--gutter) }
+  .dance header { padding: 0 }
+}
+@keyframes arrive { from { opacity: 0; translate: 0 60px; rotate: 3deg } }
+@keyframes rise { from { opacity: 0; translate: 0 14px } }
+@keyframes fade { from { opacity: 0 } }
+@keyframes breathe { to { opacity: calc(var(--o) * .35) } }
+@keyframes twinkle { 0%, 40% { opacity: 1 } 100% { opacity: .35 } }
+@keyframes level { from { transform: scaleY(.25) } to { transform: scaleY(1) } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important } .letter span { opacity: 1 !important } .hero img { transform: none; transition: none } }
